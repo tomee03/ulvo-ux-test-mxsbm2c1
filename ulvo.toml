@@ -1,0 +1,16 @@
+project = "ulvo-ux-test-mxsbm2c1"
+
+[service.web]
+build = "."
+port = 8080
+health = "/"
+replicas = 2
+read_only = true
+resources = { cpu = 0.05, memory = "24M" }
+
+[service.worker]
+image = "busybox:1.37.0"
+command = ["/bin/sh", "-c", "while true; do echo heartbeat; sleep 60; done"]
+user = "1000:1000"
+read_only = true
+resources = { cpu = 0.02, memory = "16M" }
